@@ -1,0 +1,10 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const imageController_1 = require("../controllers/imageController");
+const authMiddleware_1 = require("../middleware/authMiddleware");
+const tokenMiddleware_1 = require("../middleware/tokenMiddleware");
+const router = (0, express_1.Router)();
+router.post("/generate", authMiddleware_1.requireAuth, tokenMiddleware_1.requireTokensGuard, imageController_1.generateImage);
+router.get("/my", authMiddleware_1.requireAuth, imageController_1.getMyImages);
+exports.default = router;
